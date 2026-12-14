@@ -32,7 +32,7 @@
   }
   const footer = document.getElementById('site-footer');
   if (footer) footer.outerHTML = `<footer class="site-footer"><div class="wrap">
-    <span>&copy; ${new Date().getFullYear()} djinjones. Built by hand and hosted on GitHub Pages.</span>
+    <span>&copy; ${new Date().getFullYear()} djinjones. Hosted on GitHub Pages.</span>
     <span><a href="${GITHUB}">GitHub</a> &middot; <a data-resume href="#">Resume</a> &middot; <a href="mailto:${EMAIL}">${EMAIL}</a></span></div></footer>`;
   document.querySelectorAll('[data-resume]').forEach(a => RESUME ? a.setAttribute('href', root + RESUME) : a.remove());
 
