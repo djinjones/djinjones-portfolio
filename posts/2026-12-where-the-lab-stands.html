@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the lab stands today | djinjones</title>
+<meta name="description" content="My current Proxmox setup, how I secured it, and what I plan to build next.">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root="../" data-page="homelab">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<div class="wrap"><article class="post">
+<section class="page-head" style="padding-bottom:0"><h1>Where the lab stands today</h1>
+<p class="meta"><time datetime="2026-12-14">Dec 14, 2026</time> &middot; <a href="../homelab.html">Back to homelab</a></p></section>
+<p>This is the first entry in my homelab journal, so I’ll start with what’s running now.</p>
+<h2>The hardware</h2>
+<p>The server is an AMD Minisforum mini PC with 16 cores and 64 GB of RAM, running Proxmox. It lives at my parents’ house, which has fiber internet.</p>
+<h2>What’s running</h2>
+<p>Right now there’s a vanilla Minecraft server in a VM. It was originally sized for a modded server that spiked around 20 GB of RAM, so the VM has more memory than it needs today.</p>
+<h2>How it’s secured</h2>
+<p>I connect through WireGuard instead of exposing Proxmox to the internet, and the server sits on its own VLAN, separate from the other devices on the network.</p>
+<h2>What’s next</h2>
+<p>I’m considering running everything in containers to make better use of the hardware. Once hard drive prices come down, I plan to add Jellyfin, Navidrome, and Immich. The full list is on the <a href="../homelab.html">homelab page</a>.</p>
+</article></div>
+</main>
+<div id="site-footer"></div>
+<script src="../js/site.js"></script>
+</body>
+</html>

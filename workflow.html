@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow | djinjones</title>
+<meta name="description" content="How this site is edited and deployed: code, commit, push, and GitHub Pages does the rest.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-root="" data-page="workflow">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<div class="wrap prose">
+<section class="page-head"><h1>My workflow</h1>
+<p class="lead">This site is plain HTML, CSS, and JavaScript with no build step. Changing it takes a few minutes.</p></section>
+<h2>My setup</h2>
+<p>I write code in VS Code on my Windows PC, and I may move to Visual Studio later. My focus is backend work: APIs and databases. The next PC I build will probably run SteamOS or another Linux distribution, because I prefer a Linux terminal to the Windows command prompt. This site is plain files plus Git, so the same workflow carries over to any machine.</p>
+<h2>Publishing a change</h2>
+<ol class="steps">
+<li><strong>Edit.</strong> I make changes in VS Code.</li>
+<li><strong>Preview.</strong> From the VS Code terminal, run a local server in the project folder and check the result in the browser (on Linux, use <code>python3</code>):<pre><code>python -m http.server 8000</code></pre></li>
+<li><strong>Commit and push.</strong><pre><code>git add .
+git commit -m "Add homelab post about backups"
+git push</code></pre></li>
+<li><strong>GitHub Pages deploys.</strong> The site updates at djinjones.com within a minute or two.</li>
+</ol>
+<h2>Common edits</h2>
+<h3>Add a journal post</h3>
+<p>Copy <code>posts/_template.html</code>, write the post, then add one entry to <code>data/posts.js</code>. It appears on the home page and the Homelab page automatically.</p>
+<h3>Update the homelab status or roadmap</h3>
+<p>Edit <code>data/lab.js</code>. Change an item’s <code>status</code> (for example from <code>planned</code> to <code>running</code>) and the status panel and roadmap update everywhere.</p>
+<h3>Add a project</h3>
+<p>Add an entry to <code>data/projects.js</code> with a description, tech stack, links, and a note on how AI helped.</p>
+<h3>Add a page</h3>
+<p>Copy an existing page such as <code>about.html</code>, edit it, and add one line to the <code>NAV</code> list in <code>js/site.js</code>.</p>
+<h2>Where AI fits in</h2>
+<p>Front-end isn’t my main focus, so I use AI to write the HTML and CSS for sites like this one. I also use it to answer questions about code and libraries and to learn about new tools. I review what it produces and test it, and Git keeps a history, so any change I don’t like is easy to undo.</p>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="js/site.js"></script>
+</body>
+</html>

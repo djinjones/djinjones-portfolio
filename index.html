@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>djinjones | Homelab, projects, and career journey</title>
+<meta name="description" content="Daniel’s portfolio: a documented homelab, coding projects, and a path from fiber technician to network and infrastructure engineering.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-root="" data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<section class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Hi, I’m Daniel. I’m building a homelab and a career in infrastructure.</h1>
+    <p class="lead">I work as a fiber technician and hold a full stack development certificate. Here I document my homelab, share the projects I build, and track where I’m headed: network and infrastructure engineering.</p>
+    <div class="links"><a class="btn" href="homelab.html">Follow the homelab</a><a class="btn ghost" href="about.html">About me</a><a class="btn ghost" data-resume href="files/resume.pdf">Resume</a></div>
+  </div>
+  <aside class="panel" aria-label="Homelab status"><h2>Lab status</h2><ul class="panel-list" data-render="lab-panel"></ul></aside>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Latest from the lab</h2><a href="homelab.html">All entries</a></div>
+  <ul class="entries" data-render="posts" data-limit="3"></ul>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><h2>Featured projects</h2><a href="projects.html">All projects</a></div>
+  <div class="cards" data-render="projects" data-featured="true"></div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="data/lab.js"></script>
+<script src="data/posts.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

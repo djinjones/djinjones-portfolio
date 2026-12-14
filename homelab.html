@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homelab journal | djinjones</title>
+<meta name="description" content="How my Proxmox homelab is set up, the roadmap, and a running journal of changes.">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-root="" data-page="homelab">
+<a class="skip" href="#main">Skip to content</a>
+<div id="site-header"></div>
+<main id="main">
+
+<div class="wrap">
+<section class="page-head"><h1>Homelab</h1>
+<p class="lead">A running record of what I’ve built, what’s next, and what I learn along the way.</p></section>
+<section class="section"><h2>Original setup</h2>
+<p>My lab is a mini PC with 16 cores and 64 GB of RAM running Proxmox. It sits at my parents’ house, which has fiber internet. A vanilla Minecraft server runs on it today as well as a Pihole for them. I reach the lab over WireGuard instead of exposing Proxmox to the internet, and the server sits on its own VLAN, isolated from the rest of the devices on the network.</p>
+<figure class="diagram" style="margin:1.5rem 0" align="center">
+    <img src="images/homelab-2026.svg" alt="Network diagram: the internet connects to a router, which feeds a main VLAN and a server VLAN. A WireGuard tunnel connects me to the server VLAN.">
+<!--<svg viewBox="0 0 640 230" role="img" aria-label="Network diagram: the internet connects to a router. The router feeds a main VLAN for family devices and a server VLAN holding the Proxmox host and Minecraft VM. A WireGuard tunnel connects me directly to the server VLAN.">
+<rect class="bx" x="10" y="90" width="100" height="50" rx="6"/><text class="tx" x="60" y="120" text-anchor="middle">Internet</text>
+<rect class="bx" x="170" y="90" width="110" height="50" rx="6"/><text class="tx" x="225" y="120" text-anchor="middle">Router</text>
+<rect class="bx" x="350" y="20" width="270" height="50" rx="6"/><text class="tx" x="485" y="50" text-anchor="middle">Main VLAN: family devices</text>
+<rect class="bx srv" x="350" y="150" width="270" height="65" rx="6"/><text class="tx" x="485" y="177" text-anchor="middle">Server VLAN</text><text class="sm" x="485" y="198" text-anchor="middle">Proxmox host, Minecraft VM</text>
+<rect class="bx" x="10" y="175" width="100" height="40" rx="6"/><text class="tx" x="60" y="200" text-anchor="middle">Me, remote</text>
+<path d="M110 115 L170 115"/><path d="M280 115 L315 115 L315 45 L350 45"/><path d="M315 115 L315 182 L350 182"/>
+<path class="tun" d="M110 207 L350 207"/><text class="sm" x="230" y="198" text-anchor="middle">WireGuard tunnel</text>
+</svg> --></figure>
+<h2>Proposed setup (2027)</h2>
+<p>I want to reconfigure the server so that instead of using the vm for just Minecraft, I can run a bunch of containers (including the game server). The server VLAN will then run a vm that has a bunch of containers for different applications and an LXC container for the jellyfin server running directly on the proxmox machine so I dont have to mess with GPU passthrough to the vm</p>
+<figure class="diagram" style="margin:1.5rem 0" align="center">
+    <img src="images/homelab-01-2027.svg" alt="Network diagram: the internet connects to a router, which feeds a main VLAN and a server VLAN. A WireGuard tunnel connects me to the server VLAN The server VLAN will then run a vm that has a bunch of containers for different applications and an LXC container for the jellyfin server running directly on the proxmox machiene so i dont have to mess with GPU passthrough to the vm.">
+</figure>
+<p>As the lab changes, I’ll update the status list on the home page and add entries to the journal below.</p></section>
+<section class="section"><h2>Roadmap</h2><ul class="entries" data-render="roadmap"></ul></section>
+<section class="section"><h2>Journal</h2><ul class="entries" data-render="posts"></ul></section>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="data/lab.js"></script>
+<script src="data/posts.js"></script>
+<script src="data/projects.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
